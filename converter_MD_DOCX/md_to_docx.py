@@ -43,9 +43,9 @@ FIELD_NAMES = {
 
 # Labels written into the DOCX, per language
 LABELS = {
-    "en": {"scene": "SCENE", "block": "BLOCK", "end": ("THE END", "THE END.")},
-    "ru": {"scene": "СЦЕНА", "block": "БЛОК", "end": ("КОНЕЦ", "КОНЕЦ.")},
-    "tr": {"scene": "SAHNE", "block": "BLOK", "end": ("SON", "SON.")},
+    "en": {"scene": "SCENE", "block": "BLOCK", "video": "VIDEO", "audio": "AUDIO", "end": ("THE END", "THE END.")},
+    "ru": {"scene": "СЦЕНА", "block": "БЛОК", "video": "ВИДЕО", "audio": "ЗВУК", "end": ("КОНЕЦ", "КОНЕЦ.")},
+    "tr": {"scene": "SAHNE", "block": "BLOK", "video": "GÖRÜNTÜ", "audio": "SES", "end": ("SON", "SON.")},
 }
 
 # Slug line / special heading keywords (all languages)
@@ -510,6 +510,9 @@ def convert_documentary(doc, scene_files):
             if "|" in s and re.search(r'VIDEO|AUDIO|ВИДЕО|АУДИО|ЗВУК|GÖRÜNTÜ|SES', s, re.IGNORECASE):
                 rows, end_idx = parse_md_table(file_lines, i)
                 if rows:
+                    # Header row in the project language
+                    rows = [("**" + LABELS[LANG]["video"] + "**",
+                             "**" + LABELS[LANG]["audio"] + "**")] + rows
                     table = doc.add_table(rows=len(rows), cols=2)
                     table.style = "Table Grid"
 
