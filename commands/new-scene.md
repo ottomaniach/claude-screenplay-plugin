@@ -15,6 +15,8 @@ Create a new scene/block. Argument: $ARGUMENTS — number and title, e.g. `05 Ba
 ## If type = fiction
 
 5. Write the scene strictly following converter_MD_DOCX/README.md (section "Screenplay Format"):
+   If CLAUDE.md **Language** is Turkish, use the Turkish equivalents (`# Sahne NN:`, `İÇ./DIŞ.`, `| GÖRÜNTÜ | SES |`, `D.S.`, `RÖP.`, `KJ`) — see converter_MD_DOCX/README.md, section "Turkish format". Write all scene text in Turkish.
+
    - `# Scene NN: Title`
    - `INT./EXT. LOCATION — TIME OF DAY` (plain text, no asterisks)
    - Character names in CAPS (plain text, no asterisks)
@@ -23,6 +25,8 @@ Create a new scene/block. Argument: $ARGUMENTS — number and title, e.g. `05 Ba
 ## If type = documentary
 
 5. Write the block strictly following converter_MD_DOCX/README.md (section "Documentary Format"):
+   If CLAUDE.md **Language** is Turkish, use the Turkish equivalents (`# Sahne NN:`, `İÇ./DIŞ.`, `| GÖRÜNTÜ | SES |`, `D.S.`, `RÖP.`, `KJ`) — see converter_MD_DOCX/README.md, section "Turkish format". Write all scene text in Turkish.
+
    - `# Block NN: Title`
    - Table `| VIDEO | AUDIO |`
    - **V/O:** for voice-over text, **SOT NAME:** for interviews

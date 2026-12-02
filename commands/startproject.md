@@ -30,6 +30,7 @@ If `$ARGUMENTS` is empty: all fields start as unknown.
 For each field that could NOT be reliably determined, ask via AskUserQuestion — one question at a time.
 
 Fields to fill:
+0. **Language** — default **Turkish**. Do NOT ask: use Turkish unless the user writes to you in another language or the draft file is clearly in another language (then use that language). Supported with full formatting: Turkish, English, Russian.
 1. **Type** — fiction or documentary?
 2. **Title**
 3. **Genre** (black comedy / thriller / drama / documentary portrait / cinema verité / other)
@@ -66,6 +67,7 @@ Write `CLAUDE.md` with all actual values:
 
 ## Project
 
+- **Language:** [Turkish / English / Russian]
 - **Type:** [fiction or documentary]
 - **Title:** [title]
 - **Genre:** [genre]
@@ -80,7 +82,7 @@ Write `CLAUDE.md` with all actual values:
 - **Runtime:** [N min]
 - **Story structure:** [model]
 
-Working language: **English**. All responses and comments in English.
+Working language: **[Language]**. All responses, comments, analysis reports and scene text in [Language].
 
 ## Characters
 
@@ -104,7 +106,7 @@ Working language: **English**. All responses and comments in English.
 
 ## Scene formatting
 
-[Insert the correct block based on type — see below]
+[Insert the correct block based on type AND language — see below. Turkish projects use the Turkish blocks.]
 
 ## Working rules
 
@@ -178,6 +180,57 @@ Strictly two-column AV format. Quick rules:
 - Labels: **V/O**, **SOT**, **SUPER**, **NAT SOUND**, **SFX**, **B-ROLL**
 - Shot sizes: WS, MS, CU, ECU, AERIAL
 - `> **NOTE:** ...` — director's note (not in DOCX)
+```
+
+**Scene formatting block — fiction, Turkish (Language = Turkish):**
+
+```
+## Sahne biçimi
+
+Senaryo formatı. Kısa kurallar (ayrıntı: converter_MD_DOCX/README.md → "Turkish format"):
+
+# Sahne 01: Başlık
+
+İÇ./DIŞ. MEKÂN — GÜNDÜZ/GECE
+
+Aksiyon. Geniş zaman, üçüncü şahıs. Paragraf en fazla 4 satır.
+
+KARAKTER ADI
+*(parantez içi)*
+Diyalog.
+
+- Bloklar arasında BİR boş satır; isim ile diyalog arasında boş satır YOK
+- İsimler BÜYÜK HARF, Türkçe büyük harf kuralıyla (İBRAHİM, IŞIL), yıldız yok
+- Sahne başlığı düz metin: `İÇ. MUTFAK — GECE`, `DIŞ. SOKAK — GÜNDÜZ`
+- İlk görünüş: aksiyon içinde `İSİM (yaş)`
+- Kullanma: `KESME:`, `KARARIR.`, `YAKIN ÇEKİM:`
+- Diyalogdaki sayılar yazıyla
+- `---` — sahne içinde mekân değişimi (dönüştürücü atlar)
+- `> **PALET:** ...` — görsel not
+```
+
+**Scene formatting block — documentary, Turkish (Language = Turkish):**
+
+```
+## Blok biçimi
+
+İki sütunlu AV formatı. Kısa kurallar (ayrıntı: converter_MD_DOCX/README.md → "Turkish format"):
+
+# Blok 01: Başlık
+
+| GÖRÜNTÜ | SES |
+|---------|-----|
+| GP. Bozkır, şafak. | *(ORTAM SESİ: rüzgâr)* |
+| OP. Çoban sürüyü sürüyor. | **D.S.:** Dış ses metni. |
+| YP. Konuğun yüzü. | **RÖP. MEHMET:** "Doğrudan alıntı." |
+| **KJ:** Mehmet Yılmaz, çoban, 43 | |
+| ARA GÖRÜNTÜ: çadır, duman, çaydanlık. | *(MÜZİK: bağlama, alçak)* |
+
+- Her blok ayrı dosya: `scenes/NN_ad.md`
+- `| GÖRÜNTÜ | SES |` tablosu zorunlu
+- Etiketler: **D.S.** (dış ses), **RÖP.** (röportaj), **KJ** (isim yazısı), **ORTAM SESİ**, **EFEKT**, **MÜZİK**, **ARA GÖRÜNTÜ**
+- Plan ölçekleri: GP, OP, YP, ÇYP, DRONE
+- `> **NOT:** ...` — yönetmen notu (DOCX'e girmez)
 ```
 
 ---

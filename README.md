@@ -2,6 +2,28 @@
 
 A [Claude Code](https://claude.ai/code) plugin for writing screenplays — fiction films, TV series, and documentary AV-scripts. Supports features, pilots, series, and limited series.
 
+> **Bu kopya Türkçe destekli** (fork: [aslanSuleimenov/claude-screenplay-plugin](https://github.com/aslanSuleimenov/claude-screenplay-plugin)).
+
+## Türkçe
+
+Kurulum (Claude Code içinde):
+
+```
+/plugin marketplace add ottomaniach/claude-screenplay-plugin
+/plugin install claude-screenplay-plugin@claude-screenplay-plugin
+/reload-plugins
+```
+
+- `/startproject` artık varsayılan olarak **Türkçe** proje açar (`- **Language:** Turkish`). Başka dilde yazarsan o dili kullanır.
+- Senaryo: `# Sahne 01:`, `İÇ./DIŞ. MEKÂN — GECE`, karakter adları Türkçe büyük harfle (İBRAHİM).
+- Belgesel / kurumsal video: `# Blok 01:`, `| GÖRÜNTÜ | SES |`, **D.S.**, **RÖP.**, **KJ**, ORTAM SESİ, ARA GÖRÜNTÜ. Ayrıntı: `converter_MD_DOCX/README.md` → "Turkish format".
+- `/compile` Word çıktısında SAHNE / BLOK etiketlerini ve doğru büyük harfi (i → İ) kullanır.
+- `analytics/avoid-ai-writing-tells.md` içinde Türkçe yapay zekâ kalıpları bölümü var ("X değil, Y", "gerçekleştirmek", "bu bağlamda" ...).
+
+Asıl sürümden farklar (bu kopyada düzeltilenler):
+- Word dönüştürücü CLAUDE.md'yi sadece Rusça alan adlarıyla okuyordu (İngilizce projelerde kapakta Rusça başlık, sahnelerde "СЦЕНА" çıkıyordu). Artık İngilizce, Rusça ve Türkçe alan adlarını okuyor.
+- Biçim kontrolü hook'u dosya yolunu Claude Code'un gönderdiği yerden (stdin) okumuyordu, bu yüzden hiç çalışmıyordu. Düzeltildi.
+
 ---
 
 ## Install

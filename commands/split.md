@@ -32,7 +32,8 @@ After reading, concatenate all files in order (with a blank line between them) a
 
 ### Fiction
 Look for scene-change markers:
-- Slug lines: INT. / EXT. — start of a new scene
+- Slug lines: INT. / EXT. (also İÇ. / DIŞ., ИНТ. / НАТ.) — start of a new scene
+- If CLAUDE.md **Language** is Turkish, use the Turkish equivalents (`# Sahne NN:` / `# Blok NN:`, `İÇ./DIŞ.`, `| GÖRÜNTÜ | SES |`, `D.S.`, `RÖP.`, `KJ`) — see converter_MD_DOCX/README.md, section "Turkish format".
 - Headings like "SCENE", "Scene", scene numbers
 - Location change with explicit place name
 - If no markers — divide by meaningful blocks (change of place, time, participants)

@@ -1,8 +1,9 @@
 """Converter scenes/*.md → DOCX.
 
-Auto-detects project type from CLAUDE.md:
-  - художественный → single-column format (screenplay)
-  - документальный → two-column format (AV-script)
+Auto-detects project type and language from CLAUDE.md
+(English, Russian or Turkish field names):
+  - fiction / художественный / kurmaca → single-column format (screenplay)
+  - documentary / документальный / belgesel → two-column format (AV-script)
 
 Usage:
   python converter_MD_DOCX/md_to_docx.py [filename]
@@ -31,16 +32,92 @@ scenes_dir = BASE / "scenes"
 versions_dir = BASE / "versions"
 
 
-# --- Detect project type ---
-def detect_project_type():
+# --- Read CLAUDE.md metadata (EN / RU / TR field names) ---
+FIELD_NAMES = {
+    "type": ["Type", "Тип", "Tür", "Proje tipi"],
+    "title": ["Title", "Название", "Başlık", "Ad"],
+    "logline": ["Logline", "Логлайн"],
+    "genre": ["Genre", "Жанр"],
+    "language": ["Language", "Язык", "Dil"],
+}
+
+# Labels written into the DOCX, per language
+LABELS = {
+    "en": {"scene": "SCENE", "block": "BLOCK", "end": ("THE END", "THE END.")},
+    "ru": {"scene": "СЦЕНА", "block": "БЛОК", "end": ("КОНЕЦ", "КОНЕЦ.")},
+    "tr": {"scene": "SAHNE", "block": "BLOK", "end": ("SON", "SON.")},
+}
+
+# Slug line / special heading keywords (all languages)
+SLUG_KEYWORDS = [
+    "INT.", "EXT.", "MONTAGE", "SUPER:",
+    "ИНТ.", "НАТ.", "МОНТАЖ", "НАДПИСЬ",
+    "İÇ.", "DIŞ.", "MONTAJ", "YAZI:",
+]
+
+SKIP_TRANSITIONS = ("CUT TO:", "FADE OUT.", "ЗАТЕМНЕНИЕ", "KESME:", "KARARIR.")
+
+
+def _claude_md_text():
     claude_md = BASE / "CLAUDE.md"
     if not claude_md.exists():
-        return "художественный"
-    text = claude_md.read_text(encoding="utf-8-sig")
-    m = re.search(r'\*\*Тип:\*\*\s*(\S+)', text)
-    if m and "документ" in m.group(1).lower():
-        return "документальный"
-    return "художественный"
+        return ""
+    return claude_md.read_text(encoding="utf-8-sig")
+
+
+def read_field(key, text=None):
+    text = _claude_md_text() if text is None else text
+    for name in FIELD_NAMES[key]:
+        m = re.search(r'\*\*' + re.escape(name) + r':\*\*[ \t]*(.+)', text)
+        if m:
+            value = m.group(1).strip()
+            if value and value not in ("—", "-", "–"):
+                return value
+    return ""
+
+
+def detect_language():
+    text = _claude_md_text()
+    value = read_field("language", text).lower()
+    if not value:
+        m = re.search(r'Working language:\s*\*\*([^*]+)\*\*', text)
+        value = m.group(1).lower() if m else ""
+    if any(w in value for w in ("turk", "türk")):
+        return "tr"
+    if any(w in value for w in ("russ", "рус")):
+        return "ru"
+    if value:
+        return "en"
+    # No language set: guess from the field names used in CLAUDE.md
+    if "**Тип:**" in text or "**Название:**" in text:
+        return "ru"
+    return "en"
+
+
+def detect_project_type():
+    value = read_field("type").lower()
+    if any(w in value for w in ("doc", "документ", "belgesel")):
+        return "documentary"
+    return "fiction"
+
+
+LANG = "en"
+
+
+def up(text):
+    """Uppercase that respects Turkish dotted/dotless i."""
+    if LANG == "tr":
+        text = text.replace("i", "İ").replace("ı", "I")
+    return text.upper()
+
+
+def has_slug_keyword(s):
+    """True if the line starts with a slug keyword (INT., İÇ., ИНТ. ...).
+    Checked at line start only: a Turkish action line such as
+    "Çayını iç." must not be read as a slug."""
+    s = s.replace("**", "").strip()
+    u = up(s)
+    return any(u.startswith(kw) or s.upper().startswith(kw) for kw in SLUG_KEYWORDS)
 
 
 def find_next_version(proj_name):
@@ -121,21 +198,10 @@ def setup_page(doc, orientation="portrait"):
 
 def make_title_page(doc):
     """Generate title page from CLAUDE.md."""
-    claude_md = BASE / "CLAUDE.md"
-    title = "МОИ ИГРУШКИ"
-    logline = ""
-    genre = ""
-    if claude_md.exists():
-        text = claude_md.read_text(encoding="utf-8-sig")
-        m = re.search(r'\*\*Название:\*\*\s*(.+)', text)
-        if m:
-            title = m.group(1).strip()
-        m = re.search(r'\*\*Логлайн:\*\*\s*(.+)', text)
-        if m:
-            logline = m.group(1).strip()
-        m = re.search(r'\*\*Жанр:\*\*\s*(.+)', text)
-        if m:
-            genre = m.group(1).strip()
+    text = _claude_md_text()
+    title = read_field("title", text) or BASE.name
+    logline = read_field("logline", text)
+    genre = read_field("genre", text)
 
     # Top spacing ~1/3 page
     spacer = doc.add_paragraph()
@@ -144,7 +210,7 @@ def make_title_page(doc):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(24)
-    add_run(p, title.upper(), bold=True, size=SZ_TITLE)
+    add_run(p, up(title), bold=True, size=SZ_TITLE)
 
     if genre:
         p = doc.add_paragraph()
@@ -172,11 +238,11 @@ INDENT_DIAL = Inches(1.0)
 
 
 def is_character_line(s):
-    if any(kw in s.upper() for kw in ["ИНТ.", "НАТ.", "INT.", "EXT.", "МОНТАЖ", "НАДПИСЬ"]):
+    if has_slug_keyword(s):
         return False
     clean = re.sub(r'\s*\(.*\)\s*$', '', s.strip())
     if (clean.isupper() and 2 < len(clean) < 40
-            and "." not in clean and clean not in ("КОНЕЦ", "КОНЕЦ.")):
+            and "." not in clean and clean not in LABELS[LANG]["end"]):
         return True
     return False
 
@@ -185,8 +251,8 @@ def extract_character_name(s):
     clean = s.strip()
     m = re.match(r'^(.+?)\s*\((.+)\)\s*$', clean)
     if m:
-        return m.group(1).strip().upper(), m.group(2).strip()
-    return clean.upper(), None
+        return up(m.group(1).strip()), m.group(2).strip()
+    return up(clean), None
 
 
 def convert_fiction(doc, scene_files):
@@ -219,7 +285,7 @@ def convert_fiction(doc, scene_files):
 
             clean = s.replace("**", "").replace("*", "").strip()
 
-            if clean.startswith("ЗАТЕМНЕНИЕ") or clean == "CUT TO:":
+            if any(clean.startswith(t) for t in SKIP_TRANSITIONS):
                 continue
 
             # Scene heading
@@ -228,9 +294,10 @@ def convert_fiction(doc, scene_files):
                 scene_count += 1
                 p = doc.add_paragraph()
                 p.paragraph_format.space_before = Pt(24)
-                display = text.upper()
-                if not display.startswith("СЦЕНА"):
-                    display = f"СЦЕНА {scene_count}: {display}"
+                display = up(text)
+                label = LABELS[LANG]["scene"]
+                if not any(display.startswith(l["scene"]) for l in LABELS.values()):
+                    display = f"{label} {scene_count}: {display}"
                 add_run(p, display, bold=True, size=SZ_SCENE)
                 p.paragraph_format.space_after = Pt(6)
                 last_type = "scene_head"
@@ -243,17 +310,17 @@ def convert_fiction(doc, scene_files):
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p.paragraph_format.space_before = Pt(12)
                 p.paragraph_format.space_after = Pt(6)
-                add_run(p, text.upper(), bold=True, size=SZ_SUB)
+                add_run(p, up(text), bold=True, size=SZ_SUB)
                 last_type = "action"
                 continue
 
             # Slug line
-            if any(kw in s.upper() for kw in ["ИНТ.", "НАТ.", "INT.", "EXT.", "МОНТАЖ", "НАДПИСЬ"]):
+            if has_slug_keyword(s) and not s.startswith("*"):
                 text = s.replace("**", "").strip()
                 p = doc.add_paragraph()
                 p.paragraph_format.space_before = Pt(12)
                 p.paragraph_format.space_after = Pt(6)
-                add_run(p, text.upper(), bold=True)
+                add_run(p, up(text), bold=True)
                 last_type = "slug"
                 continue
 
@@ -415,9 +482,10 @@ def convert_documentary(doc, scene_files):
                 p = doc.add_paragraph()
                 p.paragraph_format.space_before = Pt(18)
                 p.paragraph_format.space_after = Pt(6)
-                display = text.upper()
-                if not display.startswith("БЛОК"):
-                    display = f"БЛОК {block_count}: {display}"
+                display = up(text)
+                label = LABELS[LANG]["block"]
+                if not any(display.startswith(l["block"]) for l in LABELS.values()):
+                    display = f"{label} {block_count}: {display}"
                 add_run(p, display, bold=True, size=SZ_SCENE)
                 i += 1
                 continue
@@ -429,7 +497,7 @@ def convert_documentary(doc, scene_files):
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p.paragraph_format.space_before = Pt(12)
                 p.paragraph_format.space_after = Pt(6)
-                add_run(p, text.upper(), bold=True, size=SZ_SUB)
+                add_run(p, up(text), bold=True, size=SZ_SUB)
                 i += 1
                 continue
 
@@ -439,7 +507,7 @@ def convert_documentary(doc, scene_files):
                 continue
 
             # VIDEO | AUDIO table
-            if "|" in s and re.search(r'VIDEO|AUDIO|video|audio', s, re.IGNORECASE):
+            if "|" in s and re.search(r'VIDEO|AUDIO|ВИДЕО|АУДИО|ЗВУК|GÖRÜNTÜ|SES', s, re.IGNORECASE):
                 rows, end_idx = parse_md_table(file_lines, i)
                 if rows:
                     table = doc.add_table(rows=len(rows), cols=2)
@@ -483,6 +551,8 @@ def convert_documentary(doc, scene_files):
 # ============================================================
 
 def main():
+    global LANG
+    LANG = detect_language()
     versions_dir.mkdir(exist_ok=True)
 
     proj_name = sys.argv[1] if len(sys.argv) > 1 else BASE.name
@@ -506,7 +576,9 @@ def main():
 
     print(f"Project type: {project_type}")
 
-    if project_type == "документальный":
+    print(f"Language: {LANG}")
+
+    if project_type == "documentary":
         count = convert_documentary(doc, scene_files)
         label = "Blocks"
     else:

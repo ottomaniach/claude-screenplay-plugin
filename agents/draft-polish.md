@@ -84,6 +84,7 @@ For each scene:
 4. After confirmation — write the file in the project format:
    - Fiction: heading `# Scene NN: Title`, slug line `INT./EXT. LOCATION — DAY/NIGHT` (plain text, no bold), names in plain CAPS (no bold)
    - Documentary: heading `# Block NN: Title`, table `| VIDEO | AUDIO |`
+   - If CLAUDE.md **Language** is Turkish, use the Turkish equivalents (`# Sahne NN:` / `# Blok NN:`, `İÇ./DIŞ.`, `| GÖRÜNTÜ | SES |`, `D.S.`, `RÖP.`, `KJ`) — see converter_MD_DOCX/README.md, section "Turkish format".
 5. Update the scene table in CLAUDE.md (add a row)
 
 After writing all scenes — say: "N scenes written. Moving to review passes."

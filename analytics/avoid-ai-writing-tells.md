@@ -424,6 +424,117 @@ AI выбирает длинное слово вместо короткого:
 
 ---
 
+## Türkçe yapay zekâ kalıpları
+
+Türkçe projelerde (CLAUDE.md → Language: Turkish) bu bölüm geçerlidir. İngilizce ve Rusça listelerdeki kalıpların Türkçe karşılıkları da aynı şekilde yasaktır, aşağıdaki izinli ifadeler hariç.
+
+**İzinli (yasak listesine girmez):** "adeta", "bir yolculuk", "derin izler bıraktı". Bunlar yerinde kullanıldığında sorun değildir.
+
+### T1. "X değil, Y" karşıtlığı
+
+Türkçe yapay zekâ metninin en belirgin izi. Bir şeyi önce reddedip sonra asıl anlamı vermek.
+
+Kesin yasak:
+- "Bu sadece bir ... değil, bir ..."
+- "yalnızca ... değil, aynı zamanda ..."
+- "... değil, ... "
+- "Mesele ... değil; mesele ..."
+- "Bu bir son değil, bir başlangıç."
+
+Doğrudan söyle: "Bu bir başlangıç." Karşıtlık gerçekten gerekiyorsa iki ayrı cümle kur ya da karakterin davranışıyla göster.
+
+### T2. Şişirilmiş önem
+
+- "hayati bir rol oynuyor" / "kilit bir rol üstleniyor"
+- "kritik bir öneme sahip" / "büyük önem taşıyor"
+- "bir dönüm noktası" / "milat"
+- "paha biçilmez" / "eşsiz" / "benzersiz bir deneyim"
+- "zamansız" / "efsanevi"
+- "...nın altını çiziyor" / "...nı gözler önüne seriyor"
+
+Ne olduğunu, sonucunu, sayıyı yaz.
+
+### T3. Broşür dili
+
+- "büyüleyici" / "nefes kesen" / "göz alıcı"
+- "zengin kültürel miras" / "kültürel mozaik"
+- "kapılarını aralıyor" / "sizleri bekliyor"
+- "unutulmaz anlar" / "eşsiz manzaralar"
+- "modern ve şık" / "sıcak ve samimi"
+
+### T4. Boğaz temizleme ve bağlaç dolgusu
+
+- "Şunu belirtmek gerekir ki" / "Unutmamak gerekir ki"
+- "Günümüzde" / "Günümüz dünyasında" (cümle başında)
+- "Hepimizin bildiği gibi"
+- "Bu bağlamda" / "Bu noktada" / "Bu açıdan bakıldığında"
+- "Kısacası" / "Özetle" / "Sonuç olarak" (paragraf sonunda toparlama)
+- "Bu da gösteriyor ki"
+
+Hepsini sil, cümle çoğu zaman daha iyi okunur.
+
+### T5. Kalıp sıfatlar
+
+"dinamik", "kapsamlı", "çok yönlü", "etkileyici", "ilham verici", "anlamlı", "derinlemesine", "titizlikle", "özenle", "bütüncül"
+
+Bir sıfat yerine somut bir ayrıntı koy.
+
+### T6. Üçlemeler
+
+- "sade, şık ve işlevsel"
+- "hızlı, güvenilir ve etkili"
+- Arka arkaya üç paralel cümle.
+
+İki ya da dört kullan, ritmi kır.
+
+### T7. Retorik soru + hemen cevap
+
+- "Peki ama neden? Çünkü ..."
+- "Sonuç mu? ..."
+- "Peki bu ne anlama geliyor?"
+
+### T8. Çeviri kokan, resmî Türkçe
+
+- "gerçekleştirmek" (yapmak yerine), "sağlamak" her cümlede
+- "... ile ilgili olarak", "... açısından", "... konusunda"
+- "-mektedir / -maktadır", "bulunmaktadır"
+- "... tarafından" ile kurulan edilgen cümleler
+- "oldukça", "son derece" bolluğu
+
+Yaşayan Türkçe fiille kurulur: "kontrolü gerçekleştirdi" → "kontrol etti".
+
+### T9. Duygunun adını koymak (aksiyon satırında)
+
+- "İçini derin bir hüzün kapladı."
+- "Kalbi sızladı." / "Yüreği burkuldu."
+- "Gözlerinde bir umut ışığı belirdi."
+- "Düşünceli bir şekilde bakar." / "Anlamlı bir bakış atar."
+
+Kamera duyguyu görmez. Davranışı yaz: "Çayını karıştırır. Kaşığı bırakmaz."
+
+### T10. Diyalogda kusursuz cümle
+
+Karakterler "-mektedir", "dolayısıyla", "nitekim", "ne var ki" diye konuşmaz. Her cümleyi tamamlamazlar, birbirinin sözünü keser, yarım bırakır. Karşısındakine her repliğinde adıyla hitap etmezler.
+
+### T11. Kapanış dersi
+
+- "Belki de asıl mesele ..."
+- "Ve işte o an anladı ki ..."
+- "Hayat bazen ..."
+- Sahneyi ya da dış sesi bir ahlak dersiyle bağlamak.
+
+### T12. Uzun tire bolluğu
+
+Türkçede uzun tire (—) virgülün yerine kullanılmaz. Sahne başlığındaki tire dışında az kullan.
+
+### T13. Sohbet botu kalıpları
+
+- "Elbette!" / "Kesinlikle!" / "Harika bir soru!"
+- "Umarım yardımcı olmuştur."
+- "Başka bir konuda yardımcı olabilirsem ..."
+
+---
+
 ## Screenplay-specific patterns
 
 ### 20. Dialogue that explains feelings
@@ -504,3 +615,6 @@ Rule: one thought, one paragraph. When the action shifts — break. No exception
 - [ ] No motivational poster tone?
 - [ ] Lists are uneven, not symmetrical?
 - [ ] Author picks a side, not "both have merits"?
+- [ ] (Türkçe) "X değil, Y" / "yalnızca ... değil, aynı zamanda" yok mu?
+- [ ] (Türkçe) "gerçekleştirmek", "-mektedir", "bu bağlamda" yok mu?
+- [ ] (Türkçe) Aksiyonda duygu adı yok, davranış var mı?

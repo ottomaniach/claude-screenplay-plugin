@@ -46,6 +46,7 @@ Read CLAUDE.md — era, setting, genre, characters (names, roles).
 - Character names in dialogue — plain CAPS, no bold, consistent throughout
 - Slug line for fiction: plain text `INT./EXT. LOCATION — TIME` (no bold)
 - For documentary: the | VIDEO | AUDIO | table must be filled in both columns
+- If CLAUDE.md **Language** is Turkish, use the Turkish equivalents (`# Sahne NN:` / `# Blok NN:`, `İÇ./DIŞ.`, `| GÖRÜNTÜ | SES |`, `D.S.`, `RÖP.`, `KJ`) — see converter_MD_DOCX/README.md, section "Turkish format". Check Turkish spelling (TDK) and Turkish capitals (İ/I) in names and slugs.
 
 ## Step 3: How to output results
 

@@ -4,7 +4,10 @@
 
 Reads all `.md` files from the `scenes/` folder in alphabetical order, concatenates them on the fly, and converts to `.docx`.
 
-Automatically detects the project type from CLAUDE.md (`- **Тип:** художественный` or `документальный`) and applies the corresponding format.
+Automatically detects the project type and language from CLAUDE.md and applies the corresponding format. Field names can be English, Russian or Turkish:
+
+- Type: `- **Type:** fiction` / `documentary` (also `**Тип:**`, `**Tür:**`; values `художественный`/`документальный`, `kurmaca`/`belgesel`)
+- Language: `- **Language:** Turkish` (or the `Working language: **...**` line). Supported: English, Russian, Turkish. Sets the scene/block labels in the DOCX (SCENE/СЦЕНА/SAHNE, BLOCK/БЛОК/BLOK) and Turkish-correct uppercase (i → İ, ı → I).
 
 ## Usage
 
@@ -305,3 +308,65 @@ Author's commentary between table blocks.
 | V/O, SOT | bold label, regular text |
 | NAT SOUND, SFX, MUSIC | italic |
 | SUPER | bold in video column |
+
+---
+
+## Turkish format (Language = Turkish)
+
+Same structure as above, Turkish labels. The converter and the format-check hook recognize all of these.
+
+### Fiction (senaryo)
+
+```markdown
+# Sahne 01: Başlık
+
+İÇ. MEKÂN — GECE
+
+Aksiyon. Geniş zaman, üçüncü şahıs. Paragraf en fazla 4 satır.
+
+KARAKTER ADI
+*(parantez içi)*
+Diyalog.
+```
+
+| English | Türkçe |
+|---------|--------|
+| `# Scene NN:` | `# Sahne NN:` |
+| INT. / EXT. / INT./EXT. | İÇ. / DIŞ. / İÇ./DIŞ. |
+| DAY / NIGHT / MORNING / EVENING / CONTINUOUS | GÜNDÜZ / GECE / SABAH / AKŞAM / DEVAM |
+| MONTAGE | MONTAJ |
+| SUPER: (on-screen text) | YAZI: |
+| THE END | SON |
+
+- Character names in Turkish capitals: `İBRAHİM`, `SABRİ`, `IŞIL` (dotted İ is kept)
+- Do not use: `KESME:`, `KARARIR.`, `YAKIN ÇEKİM:` (same rule as CUT TO / FADE OUT)
+- Numbers in dialogue written out as words: "üç yüz lira"
+
+### Documentary (AV-script / kurumsal video)
+
+```markdown
+# Blok 01: Başlık
+
+| GÖRÜNTÜ | SES |
+|---------|-----|
+| GP. Bozkır, şafak. | *(ORTAM SESİ: rüzgâr)* |
+| OP. Çoban sürüyü sürüyor. | **D.S.:** Dış ses metni. |
+| YP. Konuğun yüzü. | **RÖP. MEHMET:** "Doğrudan alıntı." |
+| **KJ:** Mehmet Yılmaz, çoban, 43 | |
+| ARA GÖRÜNTÜ: çadır, duman, çaydanlık. | *(MÜZİK: bağlama, alçak)* |
+```
+
+| English | Türkçe |
+|---------|--------|
+| `# Block NN:` | `# Blok NN:` |
+| VIDEO / AUDIO | GÖRÜNTÜ / SES |
+| V/O | D.S. (dış ses) |
+| SOT NAME | RÖP. AD (röportaj / senkron) |
+| SUPER | KJ (isim/unvan yazısı) |
+| NAT SOUND | ORTAM SESİ |
+| SFX | EFEKT |
+| MUSIC | MÜZİK |
+| B-ROLL | ARA GÖRÜNTÜ |
+| WS / MS / CU / ECU / AERIAL | GP (genel plan) / OP (orta plan) / YP (yakın plan) / ÇYP (çok yakın plan) / DRONE |
+| `> **NOTE:**` | `> **NOT:**` (DOCX'e girmez) |
+
